@@ -7,19 +7,11 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
 import SecureTokenNav from "@/components/secure-token/SecureTokenNav";
 import Eip712Explorer from "@/components/secure-token/Eip712Explorer";
 import ProtocolWalkthrough from "@/components/secure-token/ProtocolWalkthrough";
 import DiagramViewer from "@/components/secure-token/DiagramViewer";
 import "./secure-token.css";
-
-const stSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-st-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "SecureToken — Two-Factor Protection for ERC-20 Transfers | Volano Ventures",
@@ -39,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function SecureTokenPage() {
   return (
-    <div className={`st-page ${stSans.variable}`} id="top">
+    <div className="st-page" id="top">
       <div className="st-notice-bar" role="note">
         <strong>Research code — unaudited, testnet only.</strong> Do not hold or transfer real value with this contract.
       </div>
