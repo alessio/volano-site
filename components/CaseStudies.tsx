@@ -19,7 +19,7 @@ export default function CaseStudies() {
           {caseStudies.map((study) => (
             <Reveal key={study.index}>
               <article className="case-card glass grid gap-6 p-7 transition duration-500 hover:-translate-y-1 hover:border-accent/45 md:grid-cols-[90px_1.2fr_1fr] md:gap-8 md:p-12">
-                <div className="font-display text-5xl leading-none text-accent">{study.index}</div>
+                <div className="font-display text-5xl italic leading-none text-accent">{study.index}</div>
 
                 <div>
                   <span className="tag">{study.tag}</span>
