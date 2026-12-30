@@ -15,7 +15,7 @@ export default function BackgroundVideo() {
       </video>
       <div
         aria-hidden="true"
-        className="fixed inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_0%,rgba(10,10,11,0.2)_0%,rgba(10,10,11,0.85)_70%),linear-gradient(180deg,rgba(10,10,11,0.35)_0%,rgba(10,10,11,0.92)_100%)]"
+        className="theme-veil fixed inset-0 -z-10 transition-all duration-300"
       />
     </>
   );

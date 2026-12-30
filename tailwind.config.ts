@@ -9,14 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        night: "#0a0a0b",
-        ink: "#f4f1ea",
-        "ink-dim": "rgba(244, 241, 234, 0.72)",
-        "ink-faint": "rgba(244, 241, 234, 0.45)",
-        line: "rgba(244, 241, 234, 0.16)",
-        glass: "rgba(12, 12, 14, 0.55)",
-        accent: "#d4ff4f",
-        "accent-2": "#ff8a5b",
+        night: "rgb(var(--rgb-night) / <alpha-value>)",
+        ink: "rgb(var(--rgb-ink) / <alpha-value>)",
+        "ink-dim": "var(--color-ink-dim)",
+        "ink-faint": "var(--color-ink-faint)",
+        line: "var(--color-line)",
+        glass: "var(--color-glass)",
+        accent: "rgb(var(--rgb-accent) / <alpha-value>)",
+        "accent-2": "rgb(var(--rgb-accent-2) / <alpha-value>)",
       },
       fontFamily: {
         display: ["var(--font-display)", "Times New Roman", "serif"],
