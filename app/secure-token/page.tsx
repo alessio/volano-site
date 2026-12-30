@@ -17,14 +17,14 @@ import "./secure-token.css";
 export const metadata: Metadata = {
   title: "SecureToken — Two-Factor Protection for ERC-20 Transfers | Volano Ventures",
   description:
-    "SecureToken (TwoFactorToken) is a research ERC-20 protocol with Locked-by-default accounts, device-signed enrollment and transfers, and delayed guardian recovery.",
+    "TwoFactorToken locks every ERC-20 account by default and requires a separate, device-held key to sign every outgoing transfer on-chain.",
   alternates: {
     canonical: "https://volano.ventures/secure-token",
   },
   openGraph: {
     title: "SecureToken — Two-Factor Protection for ERC-20 Transfers",
     description:
-      "Protocol overview, security model, and interactive MetaMask + handheld device walkthrough for TwoFactorToken.",
+      "Builder-first overview of TwoFactorToken: ERC-20 account states, EIP-712 typed authorizations, ERC-1271 authenticators, and interactive MetaMask + device walkthrough.",
     url: "https://volano.ventures/secure-token",
     type: "website",
   },
@@ -34,7 +34,7 @@ export default function SecureTokenPage() {
   return (
     <div className="st-page" id="top">
       <div className="st-notice-bar" role="note">
-        <strong>Research code — unaudited, testnet only.</strong> Do not hold or transfer real value with this contract.
+        <strong>Research prototype — unaudited, Sepolia testnet only.</strong> Not a finalized Ethereum standard. Do not hold real value.
       </div>
 
       <SecureTokenNav />
@@ -43,14 +43,19 @@ export default function SecureTokenPage() {
         <section className="st-hero">
           <div className="st-container st-hero-grid">
             <div>
-              <p className="st-eyebrow">TwoFactorToken · ERC-20 Extension</p>
-              <h1>Two-factor protection for ERC-20 transfers.</h1>
+              <p className="st-eyebrow">TwoFactorToken &middot; ERC-20 Extension</p>
+              <h1>Two-factor spending enforced by the token contract.</h1>
               <p className="st-hero-lede">
-                Every account starts <strong>Locked</strong>: anyone can send you tokens, yet nothing can leave until your wallet submits an enrollment transaction signed by a separate, device-held authenticator key.
+                TwoFactorToken locks every <code>ERC-20</code> account by default and requires a separate, device-held key to sign every outgoing transfer on-chain.
               </p>
+              <div className="st-std-strip" aria-label="Standards status">
+                <span className="st-std-pill st-std-pill-final">Finalized: ERC-20 &middot; EIP-712 &middot; ERC-1271</span>
+                <span className="st-std-pill st-std-pill-draft">Prototype: TwoFactorToken v5 (Pre-ERC draft)</span>
+                <span className="st-std-pill st-std-pill-draft">Tracked: EIP-7702 (#7)</span>
+              </div>
               <div className="st-hero-actions">
                 <a className="st-btn st-btn-primary" href="#walkthrough">Interactive Walkthrough</a>
-                <a className="st-btn st-btn-secondary" href="#design">Protocol Design</a>
+                <a className="st-btn st-btn-secondary" href="#mechanism">Read the Mechanism</a>
               </div>
               <div className="st-hero-metrics" aria-label="Protocol parameters">
                 <div>
@@ -77,8 +82,8 @@ export default function SecureTokenPage() {
                 <div className="st-hero-card-logo">
                   <img src="/secure-token/securetoken-logo.svg" alt="" />
                   <div>
-                    <div className="st-hero-card-title">TwoFactorToken v5</div>
-                    <div className="st-hero-card-sub">Solidity 0.8.24 · EIP-712</div>
+                    <div className="st-hero-card-title">TwoFactorToken.sol</div>
+                    <div className="st-hero-card-sub">Solidity 0.8.24 &middot; EIP-712</div>
                   </div>
                 </div>
                 <span className="st-state-badge-dark">Sepolia Testnet</span>
@@ -89,7 +94,7 @@ export default function SecureTokenPage() {
                   <div>
                     <div className="st-hero-state-name">Locked (default)</div>
                     <div className="st-hero-state-desc">
-                      Open to receive tokens. Plain <code>transfer</code> and <code>transferFrom</code> revert until enrolled.
+                      Receives tokens freely. Plain <code>transfer</code> and <code>transferFrom</code> revert until enrolled.
                     </div>
                   </div>
                 </div>
@@ -98,7 +103,7 @@ export default function SecureTokenPage() {
                   <div>
                     <div className="st-hero-state-name">Enrolled</div>
                     <div className="st-hero-state-desc">
-                      Spends only via device-signed <code>secureTransfer</code> with per-account nonces and deadlines.
+                      Moves funds only through <code>secureTransfer</code> with a device signature, nonce, and deadline.
                     </div>
                   </div>
                 </div>
@@ -107,7 +112,7 @@ export default function SecureTokenPage() {
                   <div>
                     <div className="st-hero-state-name">Recovering</div>
                     <div className="st-hero-state-desc">
-                      Guardian proposes a replacement device. Waiting period doubles after each wallet veto, up to 8&times;.
+                      A guardian proposes a replacement device. Each wallet veto doubles the wait, capped at 8&times;.
                     </div>
                   </div>
                 </div>
@@ -116,63 +121,56 @@ export default function SecureTokenPage() {
           </div>
         </section>
 
-        <section className="st-section" id="motivations">
+        <section className="st-section" id="problem">
           <div className="st-container">
             <div className="st-section-head">
-              <p className="st-eyebrow">01 · Motivations &amp; Objectives</p>
-              <h2>Why standard ERC-20 needs a second key</h2>
+              <p className="st-eyebrow">01 &middot; The Problem (Status Quo)</p>
+              <h2>One compromised key drains an ERC-20 balance.</h2>
               <p>
-                A standard ERC-20 balance is protected by a single private key. One phished approval, leaked browser seed, or compromised laptop drains an account immediately and irreversibly.
+                Standard <code>ERC-20</code> tokens trust a single private key for every spend. One phished approval or leaked seed phrase transfers the entire balance immediately.
               </p>
             </div>
 
-            <div className="st-problem-banner">
-              <div>
-                <h3>The Single-Key Problem</h3>
+            <div className="st-card-grid-2">
+              <article className="st-card">
+                <span className="st-card-num">Trust &amp; Approvals</span>
+                <h3>Standing allowances create unbounded exposure</h3>
                 <p>
-                  Plain <code>transfer</code>, <code>transferFrom</code>, and standing token allowances turn every wallet compromise into total loss. Users face a harsh trade-off between everyday browser wallets and cold hardware setups.
+                  Plain <code>transfer</code> and <code>transferFrom</code> let any approved spender drain funds without a second check. TwoFactorToken removes both paths and requires a signed, single-use authorization per transfer.
                 </p>
-              </div>
-              <div>
-                <h3>The TwoFactorToken Objective</h3>
+              </article>
+              <article className="st-card">
+                <span className="st-card-num">UX Friction</span>
+                <h3>Hardware wallets protect funds, not daily workflows</h3>
                 <p>
-                  Enforce strong spending rules directly inside the token contract — pairing a standard browser wallet (like MetaMask) with a separate handheld authenticator key and a non-custodial recovery path.
+                  Cold storage keeps keys safe but slows routine browser transactions. Splitting authority lets a browser wallet submit transactions while a phone signs <code>EIP-712</code> digests offline without paying gas.
                 </p>
-              </div>
-            </div>
-
-            <div className="st-card-grid-4">
-              <article className="st-card">
-                <span className="st-card-num">Objective 01</span>
-                <h3>Disable plain spending</h3>
-                <p>Both <code>transfer</code> and <code>transferFrom</code> revert for every account, eliminating accidental or drained plain ERC-20 approvals.</p>
               </article>
               <article className="st-card">
-                <span className="st-card-num">Objective 02</span>
-                <h3>Separate authority</h3>
-                <p>Your wallet submits transactions and holds your address; a separate device key signs typed EIP-712 authorizations without ever paying gas.</p>
+                <span className="st-card-num">Onboarding &amp; Fragmentation</span>
+                <h3>Receiving requires no prior setup</h3>
+                <p>
+                  Fresh addresses stay <strong>Locked</strong> by default. Exchanges, payroll, and peers can send tokens before the recipient installs or enrolls an authenticator device.
+                </p>
               </article>
               <article className="st-card">
-                <span className="st-card-num">Objective 03</span>
-                <h3>Keep receiving frictionless</h3>
-                <p>Fresh addresses remain Locked by default so payroll, exchanges, and peers can send tokens before the owner sets up their authenticator.</p>
-              </article>
-              <article className="st-card">
-                <span className="st-card-num">Objective 04</span>
-                <h3>Recover without custodians</h3>
-                <p>A user-chosen guardian can propose a replacement device behind a doubling time delay and bounded wallet vetoes — no issuer backdoor.</p>
+                <span className="st-card-num">Recovery &amp; Gas</span>
+                <h3>No custodian backdoor and zero device gas</h3>
+                <p>
+                  The authenticator never holds ETH or broadcasts transactions. A user-chosen guardian handles lost-device recovery behind an enforced time delay and bounded wallet vetoes.
+                </p>
               </article>
             </div>
           </div>
         </section>
 
-        <section className="st-section st-section-alt" id="design">
+        <section className="st-section st-section-alt" id="mechanism">
           <div className="st-container">
             <div className="st-section-head">
-              <p className="st-eyebrow">02 · Protocol Design</p>
-              <h2>States, roles, and EIP-712 typed data</h2>
+              <p className="st-eyebrow">02 &middot; How It Works (The ERC Mechanism)</p>
+              <h2>State machine, roles, and EIP-712 interfaces.</h2>
               <p>
-                All rules are enforced on-chain by <code>TwoFactorToken.sol</code>. Off-chain consoles and QR codes are pure transport layers that never replace contract validation.
+                <code>TwoFactorToken.sol</code> enforces every authorization rule on-chain. Browser consoles, QR codecs (<code>twofa:req:1:</code> / <code>twofa:sig:1:</code>), and mobile apps are transport layers only.
               </p>
             </div>
 
@@ -180,34 +178,34 @@ export default function SecureTokenPage() {
               <table>
                 <thead>
                   <tr>
-                    <th>Account State</th>
-                    <th>Receive Tokens</th>
-                    <th>Spend Tokens</th>
+                    <th>State</th>
+                    <th>Receive</th>
+                    <th>Spend</th>
                     <th>Role Changes</th>
-                    <th>Guardian Recovery</th>
+                    <th>Recovery</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><span className="st-pill st-pill-locked">Locked</span></td>
-                    <td>Yes (open)</td>
-                    <td>No — reverts <code>Locked()</code></td>
+                    <td>Open</td>
+                    <td>Reverts <code>Locked()</code></td>
                     <td><code>enroll</code> (wallet + device)</td>
                     <td>Unavailable until enrolled</td>
                   </tr>
                   <tr>
                     <td><span className="st-pill st-pill-enrolled">Enrolled</span></td>
-                    <td>Yes (open)</td>
+                    <td>Open</td>
                     <td><code>secureTransfer</code> (device-signed)</td>
-                    <td>Device-signed rotation / disable</td>
-                    <td>Guardian can call <code>proposeRecovery</code></td>
+                    <td>Device-signed rotate or disable</td>
+                    <td>Guardian calls <code>proposeRecovery</code></td>
                   </tr>
                   <tr>
                     <td><span className="st-pill st-pill-recovering">Recovering</span></td>
-                    <td>Yes (open)</td>
-                    <td>Current device stays authoritative</td>
+                    <td>Open</td>
+                    <td>Current device stays active</td>
                     <td>Cancels pending recovery</td>
-                    <td>Wait doubles on wallet veto (cap 8&times;)</td>
+                    <td>Wait doubles per veto (max 8&times;)</td>
                   </tr>
                 </tbody>
               </table>
@@ -215,90 +213,78 @@ export default function SecureTokenPage() {
 
             <div className="st-card-grid-4" style={{ marginBottom: "32px" }}>
               <article className="st-card">
-                <span className="st-card-num">Role · Required</span>
-                <h3>Wallet (Account Owner)</h3>
-                <p>Holds the token balance, submits <code>enroll</code>, can relay calls, and holds up to <strong>3 vetoes</strong> per recovery cycle.</p>
+                <span className="st-card-num">Required &middot; Owner</span>
+                <h3>Wallet</h3>
+                <p>Holds the token balance and submits <code>enroll</code>. Can veto a recovery proposal up to <strong>3 times</strong> per cycle.</p>
               </article>
               <article className="st-card">
-                <span className="st-card-num">Role · Required</span>
+                <span className="st-card-num">Required &middot; Signer</span>
                 <h3>Authenticator Device</h3>
-                <p>Separate signing key that approves <code>Enroll</code>, <code>SecureTransfer</code>, and role changes over EIP-712. Never pays gas.</p>
+                <p>Separate key that signs <code>Enroll</code>, <code>SecureTransfer</code>, and role changes via <code>EIP-712</code>. Never pays gas.</p>
               </article>
               <article className="st-card">
-                <span className="st-card-num">Role · Optional</span>
+                <span className="st-card-num">Optional &middot; Recovery</span>
                 <h3>Guardian</h3>
-                <p>Proposes a replacement device via <code>proposeRecovery</code> if the authenticator is lost. Cannot spend tokens or bypass the delay.</p>
+                <p>Calls <code>proposeRecovery</code> if the device is lost. Cannot spend tokens or shorten the waiting period.</p>
               </article>
               <article className="st-card">
-                <span className="st-card-num">Role · Optional</span>
+                <span className="st-card-num">Optional &middot; Override</span>
                 <h3>Backup Key</h3>
-                <p>High-security key that can veto a malicious recovery proposal <strong>without limit</strong>. Must be distinct from all other roles.</p>
+                <p>High-security key with unlimited vetoes against malicious recovery proposals. Must be distinct from all other roles.</p>
               </article>
             </div>
 
             <Eip712Explorer />
-          </div>
-        </section>
 
-        <section className="st-section" id="security">
-          <div className="st-container">
-            <div className="st-section-head">
-              <p className="st-eyebrow">03 · Security Model &amp; Limits</p>
-              <h2>What the contract guarantees — and what it does not</h2>
-              <p>
-                Explicit threat boundaries keep security reviews honest. Passing unit, invariant, and mutation suites validates the design as written, not production readiness.
-              </p>
-            </div>
-
-            <div className="st-card-grid-2">
+            <div className="st-card-grid-2" style={{ marginTop: "32px" }}>
               <article className="st-card">
                 <h3>Enforced On-Chain</h3>
                 <ul className="st-security-list">
                   <li>
                     <span className="st-sec-mark ok" aria-hidden="true">&#10003;</span>
-                    <span><strong>Role separation:</strong> no address may hold two roles simultaneously (<code>InvalidAuthenticator</code> / collision guards).</span>
+                    <span><strong>Distinct roles:</strong> no address can hold two roles at once (<code>InvalidAuthenticator</code> guards).</span>
                   </li>
                   <li>
                     <span className="st-sec-mark ok" aria-hidden="true">&#10003;</span>
-                    <span><strong>Domain-bound EIP-712 signatures:</strong> every payload binds contract address, chain ID, action fields, per-account nonce, and inclusive deadline.</span>
+                    <span><strong>Domain-bound signatures:</strong> <code>EIP-712</code> binds contract address, chain ID, action fields, per-account nonce, and deadline.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark ok" aria-hidden="true">&#10003;</span>
-                    <span><strong>Replay &amp; malleability defense:</strong> nonces increment strictly before state movement, and OpenZeppelin ECDSA enforces low-s signatures.</span>
+                    <span><strong>Replay protection:</strong> nonces increment before state changes; OpenZeppelin <code>ECDSA</code> enforces low-s signatures.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark ok" aria-hidden="true">&#10003;</span>
-                    <span><strong>No plain spending bypass:</strong> <code>transfer</code> and <code>transferFrom</code> always revert for both Locked and Enrolled accounts.</span>
+                    <span><strong>No plain spend bypass:</strong> <code>transfer</code> and <code>transferFrom</code> revert in every state.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark ok" aria-hidden="true">&#10003;</span>
-                    <span><strong>Exponential recovery backoff:</strong> wait scales as <code>recoveryDelay &times; 2^vetoCount</code> (capped at 8&times;), with a 3-veto limit on the wallet key.</span>
+                    <span><strong>Contract authenticators:</strong> finalized <code>ERC-1271</code> support allows policy contracts without altering single-key EOAs.</span>
                   </li>
                 </ul>
               </article>
 
               <article className="st-card">
-                <h3>Known Limits &amp; Open Research</h3>
+                <h3>Known Limits &amp; Open Work</h3>
                 <ul className="st-security-list">
                   <li>
                     <span className="st-sec-mark warn" aria-hidden="true">!</span>
-                    <span><strong>Pre-enrollment theft window (#13):</strong> an attacker holding the wallet key before enrollment can enroll their own device and guardian. Enroll promptly after receiving funds.</span>
+                    <span><strong>Pre-enrollment window (#13):</strong> a compromised wallet can enroll an attacker&rsquo;s device before the owner enrolls.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark warn" aria-hidden="true">!</span>
-                    <span><strong>Device lost before enrollment:</strong> accounts remain Locked permanently because recovery requires an enrolled state; there is no issuer rescue backdoor.</span>
+                    <span><strong>Device lost before enrollment:</strong> accounts remain <code>Locked</code> permanently. There is no issuer rescue key.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark warn" aria-hidden="true">!</span>
-                    <span><strong>Single-factor after enrollment (P-008):</strong> once enrolled, the device key alone authorizes spending and role changes — future v6 work explores dual-approval limits.</span>
+                    <span><strong>Single factor after enrollment (P-008):</strong> one device key authorizes spending and role changes in v5.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark warn" aria-hidden="true">!</span>
-                    <span><strong>Contract authenticators &amp; EIP-7702 (#7):</strong> ERC-1271 authenticators are supported, and recording the authenticator kind at set-time is tracked for delegated EOAs.</span>
+                    <span><strong>EIP-7702 delegated EOAs (#7):</strong> recording authenticator kind at set-time is tracked for delegated accounts.</span>
                   </li>
                   <li>
                     <span className="st-sec-mark warn" aria-hidden="true">!</span>
-                    <span><strong>Unaudited prototype (#15):</strong> an independent third-party security audit is required before any mainnet or real-value deployment.</span>
+                    <span><strong>Unaudited prototype (#15):</strong> an independent audit is required before any mainnet deployment.</span>
                   </li>
                 </ul>
               </article>
@@ -310,10 +296,46 @@ export default function SecureTokenPage() {
           </div>
         </section>
 
+        <section className="st-section" id="impact">
+          <div className="st-container">
+            <div className="st-section-head">
+              <p className="st-eyebrow">03 &middot; Why It Matters (Ecosystem Impact)</p>
+              <h2>Concrete protection without breaking wallet compatibility.</h2>
+              <p>
+                TwoFactorToken builds on finalized standards (<code>ERC-20</code>, <code>EIP-712</code>, <code>ERC-1271</code>) so wallets, signers, and protocols integrate cleanly without inventing custom cryptography.
+              </p>
+            </div>
+
+            <div className="st-card-grid-3">
+              <article className="st-card">
+                <span className="st-card-num">Builders &amp; Token Issuers</span>
+                <h3>Drop-in policy boundary</h3>
+                <p>
+                  Enforce second-factor rules at the token contract instead of relying on front-end checks. Pair the same token with <code>MultiVerifier.sol</code> via <code>ERC-1271</code> for tiered treasury approvals.
+                </p>
+              </article>
+              <article className="st-card">
+                <span className="st-card-num">Wallets &amp; Authenticators</span>
+                <h3>Gasless, readable signing</h3>
+                <p>
+                  Browser wallets keep submitting transactions while mobile or hardware signers render human-readable <code>EIP-712</code> fields. Signers never need ETH or RPC access to authorize a transfer.
+                </p>
+              </article>
+              <article className="st-card">
+                <span className="st-card-num">End-Users &amp; Treasuries</span>
+                <h3>Safer defaults, recoverable keys</h3>
+                <p>
+                  Receive funds safely before setup. Survive a stolen browser seed without losing funds, and recover a lost phone through a time-delayed guardian rather than a custodian.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="st-section st-section-alt" id="walkthrough">
           <div className="st-container">
             <div className="st-section-head">
-              <p className="st-eyebrow">04 · User Protocol Walkthrough</p>
+              <p className="st-eyebrow">04 &middot; User Protocol Walkthrough</p>
               <h2>Interactive MetaMask &amp; handheld device flows</h2>
               <p>
                 Select any stage below and click the action buttons inside the MetaMask window or the handheld authenticator mockup to walk through the complete lifecycle.
@@ -326,10 +348,10 @@ export default function SecureTokenPage() {
         <section className="st-section" id="diagrams">
           <div className="st-container">
             <div className="st-section-head">
-              <p className="st-eyebrow">05 · Reference Diagrams</p>
+              <p className="st-eyebrow">05 &middot; Reference Diagrams</p>
               <h2>Architecture and state-machine visuals</h2>
               <p>
-                Generated directly from the repository’s SVG sources under <code>diagrams/</code>.
+                Generated directly from the repository&rsquo;s SVG sources under <code>diagrams/</code>.
               </p>
             </div>
             <DiagramViewer />
@@ -386,7 +408,7 @@ export default function SecureTokenPage() {
               All rights reserved.
             </div>
             <div>
-              Research code, unaudited, testnet only. Do not deploy with real value without an independent security audit.
+              Research prototype, unaudited, Sepolia testnet only. Not a finalized Ethereum standard.
             </div>
           </div>
         </div>

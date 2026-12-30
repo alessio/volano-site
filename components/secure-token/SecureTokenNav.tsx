@@ -38,9 +38,9 @@ export default function SecureTokenNav() {
           className={`st-nav-links${open ? " open" : ""}`}
           aria-label="SecureToken navigation"
         >
-          <a href="#motivations" onClick={() => setOpen(false)}>Motivations</a>
-          <a href="#design" onClick={() => setOpen(false)}>Design</a>
-          <a href="#security" onClick={() => setOpen(false)}>Security Model</a>
+          <a href="#problem" onClick={() => setOpen(false)}>Problem</a>
+          <a href="#mechanism" onClick={() => setOpen(false)}>How It Works</a>
+          <a href="#impact" onClick={() => setOpen(false)}>Impact</a>
           <a href="#walkthrough" onClick={() => setOpen(false)}>Walkthrough</a>
           <a href="#diagrams" onClick={() => setOpen(false)}>Diagrams</a>
           <a href="#enterprise" onClick={() => setOpen(false)}>Enterprise</a>
