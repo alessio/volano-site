@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Reveal from "./Reveal";
 import { caseStudies } from "@/data/content";
 
@@ -26,6 +27,14 @@ export default function CaseStudies() {
                     {study.title}
                   </h3>
                   <p className="text-[0.98rem] text-ink-dim">{study.summary}</p>
+                  {study.href ? (
+                    <Link
+                      href={study.href}
+                      className="mt-5 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-accent transition hover:text-ink"
+                    >
+                      Explore protocol <span aria-hidden="true">&rarr;</span>
+                    </Link>
+                  ) : null}
                 </div>
 
                 <dl className="flex flex-col justify-center gap-4 border-t border-line pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">

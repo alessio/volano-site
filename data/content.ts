@@ -3,6 +3,7 @@ export type CaseStudy = {
   tag: string;
   title: string;
   summary: string;
+  href?: string;
   details: { label: string; value: string }[];
 };
 
@@ -44,6 +45,7 @@ export const caseStudies: CaseStudy[] = [
     title: "2FA tokens, a new token protocol design",
     summary:
       "2FA tokens add a second factor of security directly into token design. Authorisation requires a further proof beyond the token itself, so a stolen credential alone is not enough to move value. The protocol is designed for a period in which AI-assisted attacks are making credential theft faster and cheaper.",
+    href: "/secure-token",
     details: [
       { label: "Problem", value: "Token theft amplified by AI-fuelled hacks" },
       { label: "Approach", value: "Second-factor proof built into the token" },
