@@ -23,7 +23,7 @@ export const EIP712_TYPES: Eip712Def[] = [
     code: "Enroll(\n  address account,\n  address authenticator,\n  address guardian,\n  address backup,\n  uint256 nonce,\n  uint256 deadline\n)",
     constant: "ENROLL_TYPEHASH",
     signer: "New authenticator device key",
-    checks: "msg.sender == account, NotAlreadyEnrolled, distinct roles, inclusive deadline, nonce",
+    checks: "msg.sender == account, AlreadyEnrolled, distinct roles, inclusive deadline, nonce",
   },
   {
     key: "transfer",
