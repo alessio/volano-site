@@ -172,7 +172,7 @@
   border-radius: var(--st-radius-sm);
   padding: 7px 12px;
   color: var(--st-ink);
-  font-family: var(--font-mono);
+  font-family: var(--st-font-mono);
   font-size: 12px;
   cursor: pointer;
 }
@@ -1002,7 +1002,7 @@
 }
 
 .st-mm-row span:first-child {
-  color: #657790;
+  color: #4a5c75;
   white-space: nowrap;
 }
 
@@ -1210,7 +1210,7 @@
   font-size: 11px;
 }
 
-.st-phone-row span:first-child { color: #657790; }
+.st-phone-row span:first-child { color: #4a5c75; }
 .st-phone-row code { font-size: 10.5px; color: #07152f; font-weight: 600; text-align: right; word-break: break-all; }
 
 .st-phone-actions {
@@ -1230,7 +1230,7 @@
   border: none;
 }
 
-.st-phone-btn-primary { background: #008f88; color: #ffffff; }
+.st-phone-btn-primary { background: #00756f; color: #ffffff; }
 .st-phone-btn-ghost { background: #eef2f7; color: #36475e; }
 .st-phone-home { width: 96px; height: 4px; border-radius: 999px; background: #d2dbe8; margin: 4px auto 8px; }
 
