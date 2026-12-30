@@ -1493,3 +1493,149 @@
     padding: 64px 0;
   }
 }
+
+/* Theme toggle & desktop ordering inside /secure-token header */
+.st-nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  order: 2;
+}
+
+.st-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--st-line-strong);
+  background: transparent;
+  color: var(--st-ink-dim);
+  font-family: var(--st-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.st-theme-toggle:hover {
+  border-color: var(--st-accent);
+  color: var(--st-accent);
+}
+
+@media (min-width: 681px) {
+  .st-nav-links {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .st-nav-right {
+    order: 2;
+  }
+}
+
+/* Light editorial theme overrides for /secure-token */
+html[data-theme="light"] .st-page {
+  --st-night: #f7f5f0;
+  --st-night-alt: #efece4;
+  --st-surface: rgba(255, 255, 255, 0.88);
+  --st-surface-solid: #ffffff;
+  --st-surface-elevated: #ffffff;
+  --st-ink: #111113;
+  --st-ink-dim: rgba(17, 17, 19, 0.74);
+  --st-ink-faint: rgba(17, 17, 19, 0.56);
+  --st-line: rgba(17, 17, 19, 0.14);
+  --st-line-strong: rgba(17, 17, 19, 0.24);
+  --st-accent: #3d6b00;
+  --st-accent-dim: rgba(61, 107, 0, 0.1);
+  --st-accent-border: rgba(61, 107, 0, 0.34);
+  --st-accent-2: #b54014;
+  --st-accent-2-dim: rgba(196, 74, 28, 0.1);
+  --st-accent-2-border: rgba(196, 74, 28, 0.3);
+  --st-blue: #194d96;
+  --st-shadow-sm: 0 4px 16px rgba(17, 17, 19, 0.06);
+  --st-shadow-md: 0 14px 36px rgba(17, 17, 19, 0.09);
+  --st-shadow-lg: 0 22px 52px rgba(17, 17, 19, 0.12);
+}
+
+html[data-theme="light"] .st-page p code,
+html[data-theme="light"] .st-page li code,
+html[data-theme="light"] .st-page td code {
+  color: #2f5200;
+  background: rgba(61, 107, 0, 0.08);
+  border-color: rgba(61, 107, 0, 0.22);
+}
+
+html[data-theme="light"] .st-notice-bar {
+  color: #6b2509;
+}
+
+html[data-theme="light"] .st-header {
+  background: rgba(247, 245, 240, 0.88);
+}
+
+html[data-theme="light"] .st-nav-cta,
+html[data-theme="light"] .st-btn-primary,
+html[data-theme="light"] .st-explorer-tab.active,
+html[data-theme="light"] .st-step-btn.active,
+html[data-theme="light"] .st-diagram-tab.active {
+  color: #f7f5f0 !important;
+}
+
+html[data-theme="light"] .st-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 15%, rgba(61, 107, 0, 0.06), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(0, 143, 136, 0.05), transparent 60%),
+    var(--st-night);
+}
+
+html[data-theme="light"] .st-hero-state-row {
+  background: rgba(17, 17, 19, 0.025);
+}
+
+html[data-theme="light"] .st-page th {
+  background: rgba(17, 17, 19, 0.04);
+}
+
+html[data-theme="light"] .st-pill-locked {
+  background: rgba(196, 74, 28, 0.1);
+  color: #8c2d08;
+  border-color: rgba(196, 74, 28, 0.32);
+}
+
+html[data-theme="light"] .st-pill-recovering {
+  background: #e8f1ff;
+  color: #194d96;
+  border-color: #bdd4f7;
+}
+
+html[data-theme="light"] .st-problem-banner {
+  background: linear-gradient(135deg, rgba(61, 107, 0, 0.07), rgba(255, 255, 255, 0.8));
+}
+
+html[data-theme="light"] .st-explorer {
+  background: #ffffff;
+}
+
+html[data-theme="light"] .st-explorer-tabs {
+  background: #f5f2eb;
+}
+
+html[data-theme="light"] .st-explorer-code {
+  background: #141518;
+  color: #d4ff4f;
+}
+
+html[data-theme="light"] .st-footer {
+  background: #efece4;
+}
+
+html[data-theme="light"] .st-footer-bottom a:hover {
+  color: #111113;
+}
+
+html[data-theme="light"] .st-diagram-frame img {
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 19, 0.1);
+}

@@ -8,6 +8,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function SecureTokenNav() {
   const [open, setOpen] = useState(false);
@@ -19,16 +20,19 @@ export default function SecureTokenNav() {
           <img src="/secure-token/securetoken-logo.svg" alt="SecureToken logo" />
           <span>SecureToken</span>
         </a>
-        <button
-          className="st-nav-toggle"
-          type="button"
-          aria-expanded={open}
-          aria-controls="st-nav-links"
-          aria-label="Toggle navigation"
-          onClick={() => setOpen((v) => !v)}
-        >
-          Menu
-        </button>
+        <div className="st-nav-right">
+          <ThemeToggle className="st-theme-toggle" />
+          <button
+            className="st-nav-toggle"
+            type="button"
+            aria-expanded={open}
+            aria-controls="st-nav-links"
+            aria-label="Toggle navigation"
+            onClick={() => setOpen((v) => !v)}
+          >
+            Menu
+          </button>
+        </div>
         <nav
           id="st-nav-links"
           className={`st-nav-links${open ? " open" : ""}`}
