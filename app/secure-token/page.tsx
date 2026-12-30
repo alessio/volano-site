@@ -11,6 +11,7 @@ import SecureTokenNav from "@/components/secure-token/SecureTokenNav";
 import Eip712Explorer from "@/components/secure-token/Eip712Explorer";
 import ProtocolWalkthrough from "@/components/secure-token/ProtocolWalkthrough";
 import DiagramViewer from "@/components/secure-token/DiagramViewer";
+import EnterpriseSection from "@/components/secure-token/EnterpriseSection";
 import "./secure-token.css";
 
 export const metadata: Metadata = {
@@ -334,6 +335,8 @@ export default function SecureTokenPage() {
             <DiagramViewer />
           </div>
         </section>
+
+        <EnterpriseSection />
       </main>
 
       <footer className="st-footer">
