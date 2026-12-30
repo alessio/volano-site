@@ -136,7 +136,7 @@ export default function SecureTokenPage() {
                 <span className="st-card-num">Trust &amp; Approvals</span>
                 <h3>Standing allowances create unbounded exposure</h3>
                 <p>
-                  Plain <code>transfer</code> and <code>transferFrom</code> let any approved spender drain funds without a second check. TwoFactorToken removes both paths and requires a signed, single-use authorization per transfer.
+                  Plain <code>transfer</code> lets a compromised wallet key drain funds directly, and <code>transferFrom</code> lets any approved spender do the same without a second check. TwoFactorToken disables both paths and requires a signed, single-use authorization per transfer.
                 </p>
               </article>
               <article className="st-card">
