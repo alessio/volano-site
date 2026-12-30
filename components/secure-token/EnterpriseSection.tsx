@@ -40,7 +40,7 @@ const PILLARS = [
   {
     num: "01",
     title: "No single point of failure",
-    body: "Multiple approvers sign off using their phone, a hardware key, or a shared custody wallet. One lost or stolen device cannot move funds.",
+    body: "Multiple approvers sign off using their phone, a hardware key, or a shared custody wallet. One lost or stolen device cannot move large amounts or change your approvers.",
   },
   {
     num: "02",
