@@ -1525,6 +1525,11 @@
   color: var(--st-accent);
 }
 
+.st-theme-toggle:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+
 @media (min-width: 681px) {
   .st-nav-links {
     order: 1;
@@ -1545,7 +1550,7 @@ html[data-theme="light"] .st-page {
   --st-surface-elevated: #ffffff;
   --st-ink: #111113;
   --st-ink-dim: rgba(17, 17, 19, 0.74);
-  --st-ink-faint: rgba(17, 17, 19, 0.56);
+  --st-ink-faint: rgba(17, 17, 19, 0.62);
   --st-line: rgba(17, 17, 19, 0.14);
   --st-line-strong: rgba(17, 17, 19, 0.24);
   --st-accent: #3d6b00;
@@ -1582,6 +1587,19 @@ html[data-theme="light"] .st-explorer-tab.active,
 html[data-theme="light"] .st-step-btn.active,
 html[data-theme="light"] .st-diagram-tab.active {
   color: #f7f5f0 !important;
+}
+
+html[data-theme="light"] .st-btn-primary {
+  box-shadow: 0 10px 30px -12px rgba(61, 107, 0, 0.32);
+}
+
+html[data-theme="light"] .st-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 14px 34px -10px rgba(61, 107, 0, 0.42);
+}
+
+html[data-theme="light"] .st-btn-secondary:hover:not(:disabled) {
+  background: rgba(17, 17, 19, 0.06);
+  border-color: var(--st-ink);
 }
 
 html[data-theme="light"] .st-hero {

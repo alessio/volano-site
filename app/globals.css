@@ -26,9 +26,9 @@ html[data-theme="light"] {
   --rgb-night: 247 245 240;
   --rgb-ink: 17 17 19;
   --rgb-accent: 61 107 0;
-  --rgb-accent-2: 196 74 28;
+  --rgb-accent-2: 181 64 20;
   --color-ink-dim: rgba(17, 17, 19, 0.74);
-  --color-ink-faint: rgba(17, 17, 19, 0.56);
+  --color-ink-faint: rgba(17, 17, 19, 0.62);
   --color-line: rgba(17, 17, 19, 0.14);
   --color-glass: rgba(255, 255, 255, 0.78);
   --color-glass-hover: rgba(255, 255, 255, 0.94);
