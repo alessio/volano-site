@@ -65,7 +65,7 @@ The file is served from `/bg-video.mp4`. The video is muted and autoplays on all
 ## Colour and type
 
 - Colours are defined in `tailwind.config.ts` under `theme.extend.colors`.
-- Typefaces are loaded in `app/layout.tsx`: Instrument Serif (display), Space Grotesk (body) and JetBrains Mono (labels).
+- Typefaces are loaded in `app/layout.tsx`: Newsreader (display), Space Grotesk (body) and JetBrains Mono (labels).
 
 ## Accessibility
 
