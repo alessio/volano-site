@@ -43,6 +43,7 @@ export default function SecureTokenNav() {
           <a href="#security" onClick={() => setOpen(false)}>Security Model</a>
           <a href="#walkthrough" onClick={() => setOpen(false)}>Walkthrough</a>
           <a href="#diagrams" onClick={() => setOpen(false)}>Diagrams</a>
+          <a href="#enterprise" onClick={() => setOpen(false)}>Enterprise</a>
           <Link href="/" onClick={() => setOpen(false)}>Volano</Link>
           <a
             className="st-nav-cta"
