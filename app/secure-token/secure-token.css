@@ -1804,3 +1804,47 @@ html[data-theme="light"] .st-ent-tab.active {
     text-align: left;
   }
 }
+
+/* Standards status strip & 3-column impact grid */
+.st-std-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.4rem;
+}
+
+.st-std-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--st-line);
+  font-family: var(--st-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--st-ink-dim);
+}
+
+.st-std-pill-final {
+  border-color: var(--st-accent-border);
+  background: var(--st-accent-dim);
+  color: var(--st-accent);
+}
+
+.st-std-pill-draft {
+  border-color: var(--st-accent-2-border);
+  background: var(--st-accent-2-dim);
+  color: var(--st-accent-2);
+}
+
+.st-card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .st-card-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
